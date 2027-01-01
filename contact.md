@@ -16,7 +16,7 @@ I'm happy to talk about data engineering, Snowflake, GenAI on data platforms, or
 <a href="https://github.com/meghagrawal">
 <img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="Github"/>
 </a>
-<a href="https://medium/@dataengineeringinprogress">
+<a href="https://medium.com/@dataengineeringinprogress">
 <img src="https://img.shields.io/badge/Medium-12100E?style=for-the-badge&logo=medium&logoColor=white" alt="Github"/>
 </a>
 </div>
