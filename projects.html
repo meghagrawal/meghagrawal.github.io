@@ -1,0 +1,15 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+---
+<h1>projects</h1>
+<p class="muted">Most of my work is pipelines and data models, not UIs. Each project explains the problem, the architecture and the design choices, and links to the code.</p>
+{% if site.projects.size > 0 %}
+<div class="grid">
+  {% assign ps = site.projects | sort: 'order' %}
+  {% for pr in ps %}{% include project-card.html project=pr %}{% endfor %}
+</div>
+{% else %}
+<p class="empty">🛠️ Projects are in progress. Check back soon, or see <a href="https://github.com/{{ site.github_username }}">my GitHub</a>.</p>
+{% endif %}

@@ -1,0 +1,45 @@
+---
+layout: default
+title: Resume
+permalink: /resume/
+---
+{% assign r = site.data.resume %}
+<div class="resume">
+  <div class="resume-head">
+    <div>
+      <h1>{{ site.author }}</h1>
+      <p class="lead">{{ r.headline }}</p>
+      <p class="muted">{{ r.location }}</p>
+    </div>
+    {% if r.pdf %}<a class="btn" href="{{ r.pdf | relative_url }}" download>download PDF ↓</a>{% endif %}
+  </div>
+
+  <h2>summary</h2>
+  <p>{{ r.summary }}</p>
+
+  <h2>experience</h2>
+  {% for job in r.experience %}
+  <div class="job">
+    <div class="job-head"><strong>{{ job.role }}</strong> · {{ job.company }}<span class="muted">{{ job.period }}</span></div>
+    <ul>{% for h in job.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+
+  <h2>skills</h2>
+  {% for g in r.skills %}
+  <p><span class="skill-group">{{ g.group }}</span> {% for s in g.items %}<code>{{ s }}</code> {% endfor %}</p>
+  {% endfor %}
+
+  {% if r.certifications.size > 0 %}
+  <h2>certifications</h2>
+  <ul>{% for c in r.certifications %}<li>{{ c.name }}{% if c.year %} <span class="muted">({{ c.year }})</span>{% endif %}</li>{% endfor %}</ul>
+  {% endif %}
+
+  {% if r.awards.size > 0 %}
+  <h2>awards</h2>
+  <ul>{% for a in r.awards %}<li>{{ a }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <h2>education</h2>
+  <ul>{% for e in r.education %}<li>{{ e }}</li>{% endfor %}</ul>
+</div>

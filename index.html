@@ -1,1 +1,40 @@
+---
+layout: default
+title: Home
+---
+<section class="hero">
+  <h1>Hi, I'm {{ site.author }}.</h1>
+  <p class="lead">{{ site.tagline }}. I write about what I build: data pipelines, data models and GenAI on data platforms.</p>
+</section>
 
+<section class="console" id="console" aria-label="SQL console">
+  <div class="console-bar"><span></span><span></span><span></span><em>{{ site.console_name }}.db — query this site</em></div>
+  <div class="console-out" id="console-out" aria-live="polite"></div>
+  <form id="console-form" autocomplete="off">
+    <label for="console-in" class="prompt">sql&gt;</label>
+    <input id="console-in" type="text" spellcheck="false" placeholder="type HELP; or click a suggestion below">
+  </form>
+  <div class="console-hints">
+    <button type="button" data-q="SHOW TABLES;">SHOW TABLES;</button>
+    <button type="button" data-q="DESCRIBE {{ site.console_name }};">DESCRIBE {{ site.console_name }};</button>
+    <button type="button" data-q="SELECT * FROM posts LIMIT 5;">SELECT * FROM posts LIMIT 5;</button>
+    <button type="button" data-q="SELECT * FROM projects;">SELECT * FROM projects;</button>
+  </div>
+</section>
+
+<section>
+  <h2><a href="{{ '/writing/' | relative_url }}">latest writing →</a></h2>
+  <ul class="post-list">
+    {% for post in site.posts limit:3 %}{% include post-item.html post=post %}{% endfor %}
+  </ul>
+</section>
+
+{% if site.projects.size > 0 %}
+<section>
+  <h2><a href="{{ '/projects/' | relative_url }}">projects →</a></h2>
+  <div class="grid">
+    {% assign ps = site.projects | sort: 'order' %}
+    {% for pr in ps limit:2 %}{% include project-card.html project=pr %}{% endfor %}
+  </div>
+</section>
+{% endif %}

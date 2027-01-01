@@ -1,0 +1,38 @@
+# ---- Edit these ----
+title: Megha Agrawal
+tagline: Data Engineer · Snowflake · GenAI data platforms
+description: Articles, projects and notes by Megha Agrawal, data engineer.
+author: Megha Agrawal
+url: "https://YOUR-USERNAME.github.io"   # change to your GitHub Pages URL
+baseurl: ""
+email: you@example.com
+github_username: YOUR-USERNAME
+linkedin_username: YOUR-LINKEDIN-ID
+medium_username: YOUR-MEDIUM-ID          # without @
+console_name: megha                      # used in: DESCRIBE megha;
+status_bar:
+  - { label: writing, state: ok,  text: "publishing" }
+  - { label: projects, state: run, text: "building" }
+  - { label: learning, state: wait, text: "Claude Certified Developer" }
+# ---- Site structure (usually no need to edit) ----
+post_categories: [tech, hands-on, books, movies]
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, permalink: /writing/:title/ }
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "" }
+    values: { layout: default }
+exclude: [templates, README.md, Gemfile, Gemfile.lock]

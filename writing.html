@@ -1,0 +1,14 @@
+---
+layout: default
+title: Writing
+permalink: /writing/
+---
+<h1>writing</h1>
+<div class="filters" role="tablist" aria-label="Filter by category">
+  <button type="button" class="active" data-filter="all">all</button>
+  {% for c in site.post_categories %}<button type="button" data-filter="{{ c }}">{{ c }}</button>{% endfor %}
+</div>
+<ul class="post-list" id="post-list">
+  {% for post in site.posts %}{% include post-item.html post=post %}{% endfor %}
+</ul>
+<p class="muted" id="empty-msg" hidden>Nothing here yet.</p>
