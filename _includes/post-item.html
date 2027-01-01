@@ -1,0 +1,10 @@
+{% assign p = include.post %}
+<li class="post-item" data-category="{{ p.category | default: 'tech' }}">
+  <time>{{ p.date | date: "%Y-%m-%d" }}</time>
+  {% if p.external_url %}
+  <a href="{{ p.external_url }}" target="_blank" rel="noopener">{{ p.title }} <span class="ext">↗</span></a>
+  {% else %}
+  <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+  {% endif %}
+  <span class="tag">{{ p.category | default: 'tech' }}</span>
+</li>

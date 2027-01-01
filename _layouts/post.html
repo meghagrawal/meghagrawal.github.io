@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<article class="post">
+  <p class="meta"><time>{{ page.date | date: "%d %b %Y" }}</time> · <span class="tag">{{ page.category | default: 'tech' }}</span>{% for t in page.tags %} <span class="muted">#{{ t }}</span>{% endfor %}</p>
+  <h1>{{ page.title }}</h1>
+  {% if page.rating %}<p class="rating">rating: {% for i in (1..page.rating) %}★{% endfor %}</p>{% endif %}
+  {% if page.external_url %}
+    <p>This article is published on an external site.</p>
+    <p><a class="btn" href="{{ page.external_url }}" target="_blank" rel="noopener">Read it here ↗</a></p>
+  {% endif %}
+  {{ content }}
+  {% if page.also_on %}
+  <p class="muted also-on">Also published on: {% for l in page.also_on %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+  {% endif %}
+  <p><a href="{{ '/writing/' | relative_url }}">← all writing</a></p>
+</article>

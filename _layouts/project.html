@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="post project">
+  <p class="meta"><span class="pill {{ page.status | default: 'done' }}">{{ page.status | default: 'done' }}</span></p>
+  <h1>{{ page.title }}</h1>
+  <p class="lead">{{ page.summary }}</p>
+  <div class="stack">{% for s in page.stack %}<code>{{ s }}</code>{% endfor %}</div>
+  {% if page.repo %}<p><a class="btn" href="{{ page.repo }}" target="_blank" rel="noopener">GitHub repo ↗</a></p>{% endif %}
+  {{ content }}
+  <p><a href="{{ '/projects/' | relative_url }}">← all projects</a></p>
+</article>

@@ -1,0 +1,10 @@
+{% assign pr = include.project %}
+<article class="card">
+  <div class="card-head">
+    <h3><a href="{{ pr.url | relative_url }}">{{ pr.title }}</a></h3>
+    <span class="pill {{ pr.status | default: 'done' }}">{{ pr.status | default: 'done' }}</span>
+  </div>
+  <p>{{ pr.summary }}</p>
+  <div class="stack">{% for s in pr.stack %}<code>{{ s }}</code>{% endfor %}</div>
+  {% if pr.repo %}<a class="repo" href="{{ pr.repo }}" target="_blank" rel="noopener">view repo ↗</a>{% endif %}
+</article>

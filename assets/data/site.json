@@ -1,0 +1,21 @@
+---
+layout: null
+---
+{
+  "owner": {
+    "name": {{ site.author | jsonify }},
+    "handle": {{ site.console_name | jsonify }},
+    "headline": {{ site.data.resume.headline | jsonify }},
+    "location": {{ site.data.resume.location | jsonify }},
+    "email": {{ site.email | jsonify }},
+    "github": {{ site.github_username | prepend: "https://github.com/" | jsonify }},
+    "linkedin": {{ site.linkedin_username | prepend: "https://www.linkedin.com/in/" | jsonify }},
+    "skills": [{% for g in site.data.resume.skills %}{% for s in g.items %}{{ s | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}{% unless forloop.last %},{% endunless %}{% endfor %}]
+  },
+  "posts": [{% for p in site.posts %}
+    {"title": {{ p.title | jsonify }}, "date": {{ p.date | date: "%Y-%m-%d" | jsonify }}, "category": {{ p.category | default: "tech" | jsonify }}, "tags": {{ p.tags | jsonify }}, "url": {% if p.external_url %}{{ p.external_url | jsonify }}{% else %}{{ p.url | relative_url | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ],
+  "projects": [{% assign ps = site.projects | sort: 'order' %}{% for p in ps %}
+    {"title": {{ p.title | jsonify }}, "status": {{ p.status | default: "done" | jsonify }}, "stack": {{ p.stack | jsonify }}, "summary": {{ p.summary | jsonify }}, "repo": {{ p.repo | jsonify }}, "url": {{ p.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}

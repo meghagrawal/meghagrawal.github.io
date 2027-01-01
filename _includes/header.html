@@ -1,0 +1,13 @@
+<header class="site-header">
+  <a class="brand" href="{{ '/' | relative_url }}"><span class="prompt">&gt;</span> {{ site.console_name }}<span class="cursor">_</span></a>
+  <nav>
+    <a href="{{ '/writing/' | relative_url }}" {% if page.url contains '/writing' %}class="active"{% endif %}>writing</a>
+    <a href="{{ '/projects/' | relative_url }}" {% if page.url contains '/projects' %}class="active"{% endif %}>projects</a>
+    <a href="{{ '/resume/' | relative_url }}" {% if page.url contains '/resume' %}class="active"{% endif %}>resume</a>
+    <a href="{{ '/contact/' | relative_url }}" {% if page.url contains '/contact' %}class="active"{% endif %}>contact</a>
+    <button type="button" id="theme-toggle" aria-label="Toggle dark mode">◐</button>
+  </nav>
+</header>
+<div class="status-bar" aria-label="Current status">
+  {% for s in site.status_bar %}<span class="status {{ s.state }}"><i></i>{{ s.label }}: {{ s.text }}</span>{% endfor %}
+</div>

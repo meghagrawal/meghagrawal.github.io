@@ -1,0 +1,33 @@
+# Edit this file to update the /resume page. Remove anything you don't want shown.
+headline: Data Engineer · Snowflake · GenAI analytics
+location: Bengaluru, India
+pdf: /assets/resume.pdf        # upload your PDF to assets/ with this name, or delete this line
+summary: >-
+  Data engineer with about six years of experience building data pipelines and data models.
+  Currently working on GenAI analytics with Snowflake Cortex: semantic models, evaluation ground truth and data quality.
+experience:
+  - role: Data Engineer            # TODO: your exact title
+    company: Accenture
+    period: Jun 2026 – present
+    highlights:
+      - Build and validate ground-truth SQL used to evaluate a Snowflake Cortex analytics agent.
+      - Improve semantic views and data models; profile data to find the causes of inaccurate insights.
+      - Design a user-memory feature (Snowflake table and agent tools) for a Cortex agent.
+  - role: Data Engineer            # TODO: your title(s)
+    company: Tata Consultancy Services
+    period: YYYY – 2026            # TODO
+    highlights:
+      - TODO: key project and impact
+      - TODO: onsite deputation to Sweden, if you want to mention it
+skills:
+  - group: data
+    items: [SQL, Python, Snowflake, Snowflake Cortex]
+  - group: cloud
+    items: [AWS]                   # TODO
+  - group: ai
+    items: [Semantic models, LLM agent evaluation]
+certifications: []                 # e.g. - { name: SnowPro Core, year: 2026 }
+awards:
+  - Accenture Celebrates Excellence (ACE) – Growth Catalyst, for contributions to a GenAI initiative
+education:
+  - MCA – Indira Gandhi Delhi Technical University for Women (IGDTUW)
