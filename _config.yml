@@ -5,10 +5,10 @@ description: Articles, projects and notes by Megha Agrawal, data engineer.
 author: Megha Agrawal
 url: "https://YOUR-USERNAME.github.io"   # change to your GitHub Pages URL
 baseurl: ""
-email: you@example.com
-github_username: YOUR-USERNAME
-linkedin_username: YOUR-LINKEDIN-ID
-medium_username: YOUR-MEDIUM-ID          # without @
+email: agrawalmegha360@gmail.com
+github_username: meghagrawal
+linkedin_username: agrawalmegha360
+medium_username: dataengineeringinprogress          # without @
 console_name: megha                      # used in: DESCRIBE megha;
 status_bar:
   - { label: writing, state: ok,  text: "publishing" }
