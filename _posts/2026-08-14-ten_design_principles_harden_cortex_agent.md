@@ -1,5 +1,5 @@
 ---
-title: "EXAMPLE: An article already on Medium (link only)"
+title: "Design Principles I used to harden a SF Cortex Agent"
 date: 2026-01-01
 category: tech
 tags: [snowflake]
