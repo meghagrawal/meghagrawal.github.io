@@ -35,4 +35,6 @@ defaults:
     values: { layout: project }
   - scope: { path: "" }
     values: { layout: default }
+  - scope: { path: "" }
+    values: { layout: default, image: /assets/images/og-card.png }
 exclude: [templates, README.md, Gemfile, Gemfile.lock]
